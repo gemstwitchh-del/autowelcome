@@ -2,7 +2,7 @@ package net.toxiss.autowelcome;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
@@ -34,24 +34,24 @@ public final class AutoWelcomeClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> detector.reset());
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(
-				ClientCommands.literal("autowelcome")
+				ClientCommandManager.literal("autowelcome")
 						.executes(ctx -> {
 							ctx.getSource().sendFeedback(status());
 							return 1;
 						})
-						.then(ClientCommands.literal("on").executes(ctx -> {
+						.then(ClientCommandManager.literal("on").executes(ctx -> {
 							settings.enabled = true;
 							settings.save();
 							ctx.getSource().sendFeedback(status());
 							return 1;
 						}))
-						.then(ClientCommands.literal("off").executes(ctx -> {
+						.then(ClientCommandManager.literal("off").executes(ctx -> {
 							settings.enabled = false;
 							settings.save();
 							ctx.getSource().sendFeedback(status());
 							return 1;
 						}))
-						.then(ClientCommands.literal("reload").executes(ctx -> {
+						.then(ClientCommandManager.literal("reload").executes(ctx -> {
 							settings = Settings.load();
 							ctx.getSource().sendFeedback(status());
 							return 1;
